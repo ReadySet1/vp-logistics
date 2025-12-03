@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 500" fill="currentColor">
+  <!-- Placeholder lion silhouette - replace with actual lion from Canva -->
+  <g transform="translate(50, 30)">
+    <!-- Lion head base -->
+    <ellipse cx="200" cy="250" rx="150" ry="170" opacity="0.8"/>
+    <!-- Mane -->
+    <path d="M50 200 Q30 100 100 50 Q150 20 200 30 Q250 20 300 50 Q370 100 350 200 Q380 250 360 320 Q340 380 300 420 Q250 450 200 450 Q150 450 100 420 Q60 380 40 320 Q20 250 50 200" opacity="0.6"/>
+    <!-- Face detail -->
+    <ellipse cx="200" cy="260" rx="100" ry="110" opacity="1"/>
+    <!-- Ears -->
+    <ellipse cx="100" cy="150" rx="30" ry="40" opacity="0.9"/>
+    <ellipse cx="300" cy="150" rx="30" ry="40" opacity="0.9"/>
+    <!-- Nose -->
+    <ellipse cx="200" cy="300" rx="25" ry="20" fill="white" opacity="0.3"/>
+  </g>
+</svg>

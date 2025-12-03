@@ -1,9 +1,6 @@
 import { type NextRequest, NextResponse } from "next/server"
 import { Resend } from "resend"
 
-// Initialize Resend with API key from environment variables
-const resend = new Resend(process.env.RESEND_API_KEY)
-
 /**
  * Interface for quote request data
  */
@@ -68,6 +65,7 @@ export async function POST(request: NextRequest) {
     // Send email via Resend if API key is configured
     if (process.env.RESEND_API_KEY) {
       try {
+        const resend = new Resend(process.env.RESEND_API_KEY)
         await resend.emails.send({
           from: process.env.RESEND_FROM_EMAIL || "VP Logistics <noreply@vp-logistics.com>",
           to: process.env.RESEND_TO_EMAIL || "contact@vp-logistics.com",

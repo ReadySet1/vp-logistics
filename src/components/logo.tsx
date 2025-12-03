@@ -1,21 +1,34 @@
 import { Truck } from "lucide-react"
 
-export function Logo({ className = "" }: { className?: string }) {
+interface LogoProps {
+  className?: string
+  size?: "sm" | "default" | "lg"
+}
+
+export function Logo({ className = "", size = "default" }: LogoProps) {
+  const sizes = {
+    sm: { container: "p-1.5", icon: "h-4 w-4", text: "text-xl", tagline: "text-[9px]", gap: "gap-2" },
+    default: { container: "p-2.5", icon: "h-6 w-6", text: "text-2xl", tagline: "text-[10px]", gap: "gap-3" },
+    lg: { container: "p-3", icon: "h-8 w-8", text: "text-3xl", tagline: "text-xs", gap: "gap-3" },
+  }
+
+  const s = sizes[size]
+
   return (
-    <div className={`flex items-center space-x-2 ${className}`}>
+    <div className={`flex items-center ${s.gap} ${className}`}>
       <div className="relative">
-        {/* Gradient background for logo */}
-        <div className="absolute inset-0 bg-gradient-to-br from-primary to-primary/70 rounded-lg blur-sm opacity-75"></div>
-        {/* Logo icon with enhanced styling */}
-        <div className="relative bg-gradient-to-br from-primary to-primary/90 p-2 rounded-lg shadow-lg">
-          <Truck className="h-6 w-6 text-primary-foreground" strokeWidth={2.5} />
+        {/* Subtle glow effect */}
+        <div className="absolute inset-0 bg-primary/20 rounded-xl blur-md" />
+        {/* Logo container */}
+        <div className={`relative bg-gradient-to-br from-primary to-primary/85 ${s.container} rounded-xl shadow-lg shadow-primary/25`}>
+          <Truck className={`${s.icon} text-primary-foreground`} strokeWidth={2} />
         </div>
       </div>
       <div className="flex flex-col">
-        <span className="text-2xl font-bold bg-gradient-to-r from-primary to-primary/80 bg-clip-text text-transparent">
+        <span className={`${s.text} font-bold text-foreground tracking-tight`}>
           VP Logistics
         </span>
-        <span className="text-[10px] font-medium text-muted-foreground tracking-wider uppercase -mt-1">
+        <span className={`${s.tagline} font-medium text-muted-foreground tracking-wider uppercase -mt-0.5`}>
           Professional Delivery
         </span>
       </div>

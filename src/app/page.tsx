@@ -6,10 +6,11 @@ import { Badge } from "@/components/ui/badge"
 import { Separator } from "@/components/ui/separator"
 import { Input } from "@/components/ui/input"
 import { Textarea } from "@/components/ui/textarea"
-import { Clock, Shield, MapPin, Users, CheckCircle, Phone, Mail, ArrowRight } from "lucide-react"
+import { Clock, Shield, MapPin, Users, CheckCircle, Phone, Mail, ArrowRight, Package } from "lucide-react"
 import { useState, type FormEvent } from "react"
 import { Logo } from "@/components/logo"
 import { GetQuoteModal } from "@/components/get-quote-modal"
+import { LionWatermark } from "@/components/lion-watermark"
 import { motion } from "framer-motion"
 
 export default function VPLogisticsLanding() {
@@ -61,37 +62,45 @@ export default function VPLogisticsLanding() {
   return (
     <div className="min-h-screen bg-background">
       {/* Header */}
-      <header className="sticky top-0 z-50 w-full border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
-        <div className="container flex h-16 items-center justify-between">
+      <header className="sticky top-0 z-50 w-full border-b border-border/50 bg-background/80 backdrop-blur-md">
+        <div className="container flex h-20 items-center justify-between">
           <Logo />
-          <nav className="hidden md:flex items-center space-x-6">
-            <a href="#services" className="text-sm font-medium hover:text-primary transition-colors">
+          <nav className="hidden md:flex items-center space-x-8">
+            <a href="#services" className="text-sm font-medium text-muted-foreground hover:text-primary transition-colors duration-200">
               Services
             </a>
-            <a href="#process" className="text-sm font-medium hover:text-primary transition-colors">
+            <a href="#process" className="text-sm font-medium text-muted-foreground hover:text-primary transition-colors duration-200">
               Process
             </a>
-            <a href="#about" className="text-sm font-medium hover:text-primary transition-colors">
+            <a href="#about" className="text-sm font-medium text-muted-foreground hover:text-primary transition-colors duration-200">
               About
             </a>
-            <a href="#contact" className="text-sm font-medium hover:text-primary transition-colors">
+            <a href="#contact" className="text-sm font-medium text-muted-foreground hover:text-primary transition-colors duration-200">
               Contact
             </a>
           </nav>
-          <Button onClick={() => setIsQuoteModalOpen(true)}>Get Quote</Button>
+          <Button variant="accent" onClick={() => setIsQuoteModalOpen(true)}>
+            Get Quote
+          </Button>
         </div>
       </header>
 
       {/* Hero Section */}
-      <section className="relative py-20 lg:py-32 overflow-hidden">
-        <div className="container">
+      <section className="relative py-28 lg:py-40 overflow-hidden">
+        {/* Lion Watermark Background */}
+        <LionWatermark variant="hero" />
+
+        {/* Subtle gradient overlay */}
+        <div className="absolute inset-0 bg-gradient-to-br from-primary/[0.02] to-transparent pointer-events-none" />
+
+        <div className="container relative">
           <div className="mx-auto max-w-4xl text-center">
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5 }}
             >
-              <Badge variant="secondary" className="mb-4">
+              <Badge variant="subtle" className="mb-6">
                 Professional Last-Mile Delivery Solutions
               </Badge>
             </motion.div>
@@ -102,13 +111,15 @@ export default function VPLogisticsLanding() {
               className="text-4xl font-bold tracking-tight sm:text-6xl lg:text-7xl"
             >
               Reliable Logistics
-              <span className="text-primary"> You Can Trust</span>
+              <span className="block mt-2 bg-gradient-to-r from-primary to-primary/70 bg-clip-text text-transparent">
+                You Can Trust
+              </span>
             </motion.h1>
             <motion.p
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5, delay: 0.2 }}
-              className="mt-6 text-lg leading-8 text-muted-foreground max-w-2xl mx-auto"
+              className="mt-8 text-lg sm:text-xl leading-8 text-muted-foreground max-w-2xl mx-auto"
             >
               Leading logistics partner specializing in efficient package delivery, driver management, and comprehensive
               supply chain solutions with advanced tracking and professional service.
@@ -117,13 +128,13 @@ export default function VPLogisticsLanding() {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5, delay: 0.3 }}
-              className="mt-10 flex items-center justify-center gap-x-6"
+              className="mt-12 flex items-center justify-center gap-x-6"
             >
-              <Button size="lg" className="h-12 px-8" onClick={() => setIsQuoteModalOpen(true)}>
+              <Button size="xl" variant="accent" onClick={() => setIsQuoteModalOpen(true)}>
                 Get Started
-                <ArrowRight className="ml-2 h-4 w-4" />
+                <ArrowRight className="ml-2 h-5 w-5" />
               </Button>
-              <Button variant="outline" size="lg" className="h-12 px-8 bg-transparent">
+              <Button variant="ghost" size="lg" className="h-14 px-10 text-muted-foreground hover:text-primary">
                 Learn More
               </Button>
             </motion.div>
@@ -132,11 +143,11 @@ export default function VPLogisticsLanding() {
       </section>
 
       {/* Services Section */}
-      <section id="services" className="py-20">
+      <section id="services" className="py-24 lg:py-32">
         <div className="container">
-          <div className="mx-auto max-w-2xl text-center mb-16">
+          <div className="mx-auto max-w-2xl text-center mb-20">
             <h2 className="text-3xl font-bold tracking-tight sm:text-4xl">Comprehensive Logistics Services</h2>
-            <p className="mt-4 text-lg text-muted-foreground">
+            <p className="mt-6 text-lg text-muted-foreground leading-relaxed">
               From driver dispatch to quality assurance, we handle every aspect of your delivery needs
             </p>
           </div>
@@ -175,26 +186,29 @@ export default function VPLogisticsLanding() {
                 viewport={{ once: true, margin: "-100px" }}
                 transition={{ duration: 0.5, delay: service.delay }}
               >
-                <Card className="relative overflow-hidden h-full hover:shadow-lg transition-shadow duration-300">
-                  <CardHeader className="text-center">
-                    <div className="flex flex-col items-center space-y-2">
-                      <service.icon className="h-6 w-6 text-primary" />
-                      <CardTitle>{service.title}</CardTitle>
+                <Card className="relative overflow-hidden h-full border-0 shadow-sm hover:shadow-lg transition-all duration-300 bg-gradient-to-b from-card to-muted/30">
+                  {/* Subtle top accent line with red */}
+                  <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-accent via-primary/60 to-primary/20" />
+
+                  <CardHeader className="text-center pt-10 pb-4">
+                    <div className="mx-auto mb-4 w-14 h-14 rounded-2xl bg-primary/10 flex items-center justify-center">
+                      <service.icon className="h-7 w-7 text-primary" />
                     </div>
-                    <CardDescription>{service.description}</CardDescription>
+                    <CardTitle className="text-xl">{service.title}</CardTitle>
+                    <CardDescription className="mt-3 leading-relaxed">{service.description}</CardDescription>
                   </CardHeader>
-                  <CardContent className="text-center">
-                    <ul className="space-y-2 text-sm">
+                  <CardContent className="text-center pb-10">
+                    <ul className="space-y-3 text-sm">
                       {service.features.map((feature, featureIndex) => (
-                        <li key={featureIndex} className="flex items-center justify-center space-x-2">
-                          <CheckCircle className="h-4 w-4 text-secondary flex-shrink-0" />
-                          <span>{feature}</span>
+                        <li key={featureIndex} className="flex items-center justify-center gap-3">
+                          <CheckCircle className="h-4 w-4 text-accent flex-shrink-0" />
+                          <span className="text-muted-foreground">{feature}</span>
                         </li>
                       ))}
                     </ul>
-                    <div className="flex justify-center mt-4">
-                      <Badge variant="outline">{service.badge}</Badge>
-                    </div>
+                    <Badge variant="outline" className="mt-6 text-xs font-normal">
+                      {service.badge}
+                    </Badge>
                   </CardContent>
                 </Card>
               </motion.div>
@@ -204,11 +218,11 @@ export default function VPLogisticsLanding() {
       </section>
 
       {/* Process Overview */}
-      <section id="process" className="py-20 bg-muted/30">
+      <section id="process" className="py-24 lg:py-32 bg-gradient-to-b from-muted/40 to-background">
         <div className="container">
-          <div className="mx-auto max-w-2xl text-center mb-16">
+          <div className="mx-auto max-w-2xl text-center mb-20">
             <h2 className="text-3xl font-bold tracking-tight sm:text-4xl">Our Quality Process</h2>
-            <p className="mt-4 text-lg text-muted-foreground">
+            <p className="mt-6 text-lg text-muted-foreground">
               6-step quality assurance process ensuring accurate package tracking and delivery
             </p>
           </div>
@@ -233,21 +247,21 @@ export default function VPLogisticsLanding() {
                 viewport={{ once: true, margin: "-50px" }}
                 transition={{ duration: 0.4, delay: item.step * 0.05 }}
               >
-                <Card className="text-center h-full hover:shadow-md transition-shadow duration-300">
-                  <CardHeader>
+                <Card className="text-center h-full border border-border/50 hover:border-primary/30 transition-colors duration-300">
+                  <CardHeader className="pt-10">
                     <motion.div
                       initial={{ scale: 0 }}
                       whileInView={{ scale: 1 }}
                       viewport={{ once: true }}
                       transition={{ duration: 0.5, delay: item.step * 0.05 + 0.2, type: "spring" }}
-                      className="mx-auto w-12 h-12 bg-primary text-primary-foreground rounded-full flex items-center justify-center font-bold text-lg mb-4"
+                      className="mx-auto w-16 h-16 rounded-full bg-gradient-to-br from-primary to-primary/80 text-primary-foreground flex items-center justify-center font-bold text-xl mb-4 shadow-lg shadow-primary/20"
                     >
                       {item.step}
                     </motion.div>
                     <CardTitle className="text-lg">{item.title}</CardTitle>
                   </CardHeader>
-                  <CardContent>
-                    <p className="text-sm text-muted-foreground">{item.desc}</p>
+                  <CardContent className="pb-10">
+                    <p className="text-sm text-muted-foreground leading-relaxed">{item.desc}</p>
                   </CardContent>
                 </Card>
               </motion.div>
@@ -257,7 +271,7 @@ export default function VPLogisticsLanding() {
       </section>
 
       {/* Marketing Banner */}
-      <section className="py-20 bg-gradient-to-r from-primary/5 to-secondary/5">
+      <section className="py-24 lg:py-32">
         <div className="container">
           <motion.div
             initial={{ opacity: 0, y: 40 }}
@@ -266,40 +280,44 @@ export default function VPLogisticsLanding() {
             transition={{ duration: 0.6 }}
             className="mx-auto max-w-6xl"
           >
-            <div className="relative overflow-hidden rounded-2xl bg-primary text-primary-foreground">
-              <div className="absolute inset-0 bg-gradient-to-r from-primary to-primary/90"></div>
-              <div className="relative px-8 py-16 md:px-16 md:py-20">
-                <div className="grid gap-8 md:grid-cols-2 items-center">
+            <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-primary via-primary to-primary/90">
+              {/* Lion watermark in banner */}
+              <LionWatermark variant="banner" />
+
+              {/* Subtle pattern overlay */}
+              <div className="absolute inset-0 bg-[radial-gradient(circle_at_30%_50%,rgba(255,255,255,0.1),transparent_50%)]" />
+
+              <div className="relative px-10 py-20 md:px-20 md:py-24">
+                <div className="grid gap-12 md:grid-cols-2 items-center">
                   <motion.div
                     initial={{ opacity: 0, x: -30 }}
                     whileInView={{ opacity: 1, x: 0 }}
                     viewport={{ once: true }}
                     transition={{ duration: 0.6, delay: 0.2 }}
                   >
-                    <Badge variant="secondary" className="mb-4 bg-white/20 text-white border-white/30">
-                      Limited Time Offer
+                    <Badge className="mb-6 bg-accent/90 text-white border-0">
+                      Partner With Us
                     </Badge>
-                    <h2 className="text-3xl font-bold tracking-tight sm:text-4xl mb-4">
+                    <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-white tracking-tight mb-6">
                       Scale Your Business with Professional Logistics
                     </h2>
-                    <p className="text-lg opacity-90 mb-6">
+                    <p className="text-lg text-white/80 mb-10 leading-relaxed">
                       Join hundreds of businesses who trust VP Logistics for reliable, on-time delivery. Get started
                       today and experience the difference professional logistics makes.
                     </p>
                     <div className="flex flex-col sm:flex-row gap-4">
                       <Button
-                        size="lg"
-                        variant="secondary"
-                        className="bg-white text-primary hover:bg-white/90"
+                        size="xl"
+                        className="bg-accent text-white hover:bg-accent/90 shadow-xl shadow-accent/30"
                         onClick={() => setIsQuoteModalOpen(true)}
                       >
                         Start Free Trial
-                        <ArrowRight className="ml-2 h-4 w-4" />
+                        <ArrowRight className="ml-2 h-5 w-5" />
                       </Button>
                       <Button
                         size="lg"
                         variant="outline"
-                        className="border-white/30 text-white hover:bg-white/10 bg-transparent"
+                        className="border-white/30 text-white hover:bg-white/10 bg-transparent h-14 px-8"
                       >
                         Schedule Demo
                       </Button>
@@ -312,7 +330,7 @@ export default function VPLogisticsLanding() {
                     transition={{ duration: 0.6, delay: 0.3 }}
                     className="relative"
                   >
-                    <div className="grid grid-cols-2 gap-4">
+                    <div className="grid grid-cols-2 gap-6">
                       {[
                         { value: "99.8%", label: "On-Time Delivery", delay: 0.4 },
                         { value: "24/7", label: "Support Available", delay: 0.5 },
@@ -326,10 +344,10 @@ export default function VPLogisticsLanding() {
                           viewport={{ once: true }}
                           transition={{ duration: 0.4, delay: stat.delay }}
                         >
-                          <Card className="bg-white/10 border-white/20 text-white hover:bg-white/15 transition-colors duration-300">
-                            <CardContent className="p-4 text-center">
-                              <div className="text-2xl font-bold">{stat.value}</div>
-                              <div className="text-sm opacity-80">{stat.label}</div>
+                          <Card className="bg-white/10 border-white/20 text-white backdrop-blur-sm hover:bg-white/15 transition-all duration-300">
+                            <CardContent className="p-6 text-center">
+                              <div className="text-3xl font-bold">{stat.value}</div>
+                              <div className="text-sm text-white/70 mt-1">{stat.label}</div>
                             </CardContent>
                           </Card>
                         </motion.div>
@@ -344,23 +362,27 @@ export default function VPLogisticsLanding() {
       </section>
 
       {/* Contact Section */}
-      <section id="contact" className="py-20 bg-primary text-primary-foreground">
-        <div className="container">
-          <div className="mx-auto max-w-4xl">
+      <section id="contact" className="py-24 lg:py-32 bg-primary text-white relative overflow-hidden">
+        {/* Large lion watermark */}
+        <LionWatermark variant="contact" />
+
+        <div className="container relative">
+          <div className="mx-auto max-w-5xl">
             <div className="text-center mb-16">
-              <h2 className="text-3xl font-bold tracking-tight sm:text-4xl">Ready to Get Started?</h2>
-              <p className="mt-4 text-lg opacity-90">
+              <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight">Ready to Get Started?</h2>
+              <p className="mt-6 text-lg text-white/80 max-w-2xl mx-auto">
                 Contact us today for professional logistics solutions tailored to your business needs
               </p>
             </div>
 
-            <div className="grid gap-8 md:grid-cols-2">
-              <Card className="bg-primary-foreground text-foreground">
-                <CardHeader>
-                  <CardTitle>Get in Touch</CardTitle>
+            <div className="grid gap-12 md:grid-cols-5">
+              {/* Form - takes 3 columns */}
+              <Card className="md:col-span-3 bg-white text-foreground border-0 shadow-2xl">
+                <CardHeader className="pb-2">
+                  <CardTitle className="text-2xl">Get in Touch</CardTitle>
                   <CardDescription>Send us a message and we&apos;ll respond within 24 hours</CardDescription>
                 </CardHeader>
-                <CardContent className="space-y-4">
+                <CardContent className="space-y-4 pt-4">
                   <form onSubmit={handleSubmit} className="space-y-4">
                     <div className="grid gap-4 md:grid-cols-2">
                       <Input
@@ -391,22 +413,21 @@ export default function VPLogisticsLanding() {
                     />
                     <Textarea
                       placeholder="Tell us about your logistics needs..."
-                      className="min-h-[120px]"
                       required
                       value={formData.message}
                       onChange={(e) => setFormData({ ...formData, message: e.target.value })}
                     />
                     {submitStatus === "success" && (
-                      <div className="text-sm text-green-600 dark:text-green-400">
+                      <div className="text-sm text-primary bg-primary/5 p-4 rounded-lg border border-primary/10">
                         Thank you! We&apos;ll get back to you within 24 hours.
                       </div>
                     )}
                     {submitStatus === "error" && (
-                      <div className="text-sm text-red-600 dark:text-red-400">
+                      <div className="text-sm text-destructive bg-destructive/5 p-4 rounded-lg border border-destructive/10">
                         Something went wrong. Please try again or contact us directly.
                       </div>
                     )}
-                    <Button type="submit" className="w-full" disabled={isSubmitting}>
+                    <Button type="submit" className="w-full" size="lg" disabled={isSubmitting}>
                       {isSubmitting ? "Sending..." : "Send Message"}
                       <ArrowRight className="ml-2 h-4 w-4" />
                     </Button>
@@ -414,29 +435,36 @@ export default function VPLogisticsLanding() {
                 </CardContent>
               </Card>
 
-              <div className="space-y-8">
+              {/* Contact info - takes 2 columns */}
+              <div className="md:col-span-2 space-y-10">
                 <div>
-                  <h3 className="text-xl font-semibold mb-4">Contact Information</h3>
-                  <div className="space-y-4">
-                    <div className="flex items-center space-x-3">
-                      <Clock className="h-5 w-5 opacity-80" />
+                  <h3 className="text-xl font-semibold mb-6">Contact Information</h3>
+                  <div className="space-y-6">
+                    <div className="flex items-start gap-4">
+                      <div className="w-10 h-10 rounded-xl bg-white/10 flex items-center justify-center flex-shrink-0">
+                        <Clock className="h-5 w-5" />
+                      </div>
                       <div>
                         <p className="font-medium">Business Hours</p>
-                        <p className="opacity-90">5:00 AM - 6:00 PM PST</p>
+                        <p className="text-white/70 text-sm">5:00 AM - 6:00 PM PST</p>
                       </div>
                     </div>
-                    <div className="flex items-center space-x-3">
-                      <Phone className="h-5 w-5 opacity-80" />
+                    <div className="flex items-start gap-4">
+                      <div className="w-10 h-10 rounded-xl bg-white/10 flex items-center justify-center flex-shrink-0">
+                        <Phone className="h-5 w-5" />
+                      </div>
                       <div>
                         <p className="font-medium">Phone Support</p>
-                        <p className="opacity-90">Available during business hours</p>
+                        <p className="text-white/70 text-sm">Available during business hours</p>
                       </div>
                     </div>
-                    <div className="flex items-center space-x-3">
-                      <Mail className="h-5 w-5 opacity-80" />
+                    <div className="flex items-start gap-4">
+                      <div className="w-10 h-10 rounded-xl bg-white/10 flex items-center justify-center flex-shrink-0">
+                        <Mail className="h-5 w-5" />
+                      </div>
                       <div>
                         <p className="font-medium">Email Support</p>
-                        <p className="opacity-90">24/7 response within 4 hours</p>
+                        <p className="text-white/70 text-sm">24/7 response within 4 hours</p>
                       </div>
                     </div>
                   </div>
@@ -444,7 +472,7 @@ export default function VPLogisticsLanding() {
 
                 <div>
                   <h3 className="text-xl font-semibold mb-4">Service Areas</h3>
-                  <p className="opacity-90">
+                  <p className="text-white/70 leading-relaxed">
                     We provide comprehensive logistics services across multiple regions with our professional driver
                     network and advanced tracking systems.
                   </p>
@@ -456,61 +484,55 @@ export default function VPLogisticsLanding() {
       </section>
 
       {/* Footer */}
-      <footer className="border-t py-12">
+      <footer className="border-t border-border/50 py-16 lg:py-20">
         <div className="container">
-          <div className="grid gap-8 md:grid-cols-4">
-            <div className="space-y-4">
+          <div className="grid gap-12 md:grid-cols-12">
+            <div className="md:col-span-4 space-y-6">
               <Logo />
-              <p className="text-sm text-muted-foreground">
+              <p className="text-sm text-muted-foreground leading-relaxed max-w-xs">
                 Professional last-mile delivery solutions with reliable, on-time service and advanced tracking.
               </p>
             </div>
 
-            <div>
-              <h4 className="font-semibold mb-4">Services</h4>
-              <ul className="space-y-2 text-sm text-muted-foreground">
-                <li>Driver Dispatch</li>
-                <li>Package Delivery</li>
-                <li>Route Optimization</li>
-                <li>Quality Assurance</li>
+            <div className="md:col-span-2">
+              <h4 className="font-semibold mb-6 text-sm uppercase tracking-wider text-muted-foreground">Services</h4>
+              <ul className="space-y-4 text-sm">
+                <li><a href="#" className="text-foreground hover:text-primary transition-colors">Driver Dispatch</a></li>
+                <li><a href="#" className="text-foreground hover:text-primary transition-colors">Package Delivery</a></li>
+                <li><a href="#" className="text-foreground hover:text-primary transition-colors">Route Optimization</a></li>
+                <li><a href="#" className="text-foreground hover:text-primary transition-colors">Quality Assurance</a></li>
               </ul>
             </div>
 
-            <div>
-              <h4 className="font-semibold mb-4">Company</h4>
-              <ul className="space-y-2 text-sm text-muted-foreground">
-                <li>About Us</li>
-                <li>Our Process</li>
-                <li>Careers</li>
-                <li>Contact</li>
+            <div className="md:col-span-2">
+              <h4 className="font-semibold mb-6 text-sm uppercase tracking-wider text-muted-foreground">Company</h4>
+              <ul className="space-y-4 text-sm">
+                <li><a href="#" className="text-foreground hover:text-primary transition-colors">About Us</a></li>
+                <li><a href="#" className="text-foreground hover:text-primary transition-colors">Our Process</a></li>
+                <li><a href="#" className="text-foreground hover:text-primary transition-colors">Careers</a></li>
+                <li><a href="#" className="text-foreground hover:text-primary transition-colors">Contact</a></li>
               </ul>
             </div>
 
-            <div>
-              <h4 className="font-semibold mb-4">Support</h4>
-              <ul className="space-y-2 text-sm text-muted-foreground">
-                <li>Help Center</li>
-                <li>Driver Resources</li>
-                <li>Technical Support</li>
-                <li>Emergency Contact</li>
+            <div className="md:col-span-2">
+              <h4 className="font-semibold mb-6 text-sm uppercase tracking-wider text-muted-foreground">Support</h4>
+              <ul className="space-y-4 text-sm">
+                <li><a href="#" className="text-foreground hover:text-primary transition-colors">Help Center</a></li>
+                <li><a href="#" className="text-foreground hover:text-primary transition-colors">Driver Resources</a></li>
+                <li><a href="#" className="text-foreground hover:text-primary transition-colors">Technical Support</a></li>
+                <li><a href="#" className="text-foreground hover:text-primary transition-colors">Emergency Contact</a></li>
               </ul>
             </div>
           </div>
 
-          <Separator className="my-8" />
+          <Separator className="my-12 bg-border/50" />
 
-          <div className="flex flex-col md:flex-row justify-between items-center">
+          <div className="flex flex-col md:flex-row justify-between items-center gap-4">
             <p className="text-sm text-muted-foreground">© 2024 VP Logistics. All rights reserved.</p>
-            <div className="flex space-x-6 text-sm text-muted-foreground mt-4 md:mt-0">
-              <a href="#" className="hover:text-foreground transition-colors">
-                Privacy Policy
-              </a>
-              <a href="#" className="hover:text-foreground transition-colors">
-                Terms of Service
-              </a>
-              <a href="#" className="hover:text-foreground transition-colors">
-                Cookie Policy
-              </a>
+            <div className="flex gap-8 text-sm text-muted-foreground">
+              <a href="#" className="hover:text-primary transition-colors">Privacy</a>
+              <a href="#" className="hover:text-primary transition-colors">Terms</a>
+              <a href="#" className="hover:text-primary transition-colors">Cookies</a>
             </div>
           </div>
         </div>
